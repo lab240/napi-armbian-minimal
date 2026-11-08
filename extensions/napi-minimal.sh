@@ -22,6 +22,9 @@ function post_repo_customize_image__990_napi_minimal() {
 	display_alert "NAPI-C" "removing configured image packages and files" "info"
 	run_host_command_logged env NAPI_PACKAGES_INSTALLED=yes bash "${SRC}/tools/clean-napi-image.sh" \
 		"${SDCARD}" "${SRC}/config/cleanup/napi-c.conf" --apply
+	# armbian-firmware (not -full) has no firmware for the RTL8188FU/FTV USB Wi-Fi stick.
+	run_host_command_logged install -D -m 644 "${SRC}/packages/napi-minimal/firmware/rtlwifi/rtl8188fufw.bin" \
+		"${SDCARD}/usr/lib/firmware/rtlwifi/rtl8188fufw.bin"
 }
 
 function post_post_debootstrap_tweaks__990_napi_minimal_apt_lists() {

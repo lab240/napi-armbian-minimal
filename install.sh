@@ -28,6 +28,7 @@ sources=(
 	tools/clean-napi-firmware.py
 	tools/clean-napi-files.py
 	profiles/napi-minimal.conf
+	firmware/rtlwifi/rtl8188fufw.bin
 )
 destinations=(
 	config/cleanup/napi-c.conf
@@ -36,8 +37,9 @@ destinations=(
 	tools/clean-napi-firmware.py
 	tools/clean-napi-files.py
 	userpatches/config-napi-minimal.conf
+	packages/napi-minimal/firmware/rtlwifi/rtl8188fufw.bin
 )
-modes=(644 644 755 755 755 644)
+modes=(644 644 755 755 755 644 644)
 
 # Check all destinations before changing files.
 for index in "${!sources[@]}"; do
