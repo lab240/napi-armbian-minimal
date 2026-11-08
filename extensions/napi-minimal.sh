@@ -10,8 +10,17 @@ function custom_kernel_config__napi_minimal() {
 
 function post_repo_customize_image__990_napi_minimal() {
 	[[ ${BOARD} == napi-c ]] || return 0
+	local -a INSTALL_PACKAGES=() REMOVE_PACKAGES KEEP_PACKAGES KEEP_DOCUMENTATION KEEP_KERNEL_DTBS
+	local -a KEEP_FIRMWARE KERNEL_DISABLE KERNEL_ENABLE KERNEL_MODULES
+	local REMOVE_MAN_PAGES REMOVE_DOCUMENTATION REMOVE_APT_LISTS PRUNE_KERNEL_DTBS PRUNE_FIRMWARE
+	source "${SRC}/config/cleanup/napi-c.conf"
+	# The Armbian helper mounts the apt cache and lists; a plain chroot apt-get has no lists here.
+	if ((${#INSTALL_PACKAGES[@]})); then
+		display_alert "NAPI-C" "installing ${INSTALL_PACKAGES[*]}" "info"
+		chroot_sdcard_apt_get_install "${INSTALL_PACKAGES[@]}"
+	fi
 	display_alert "NAPI-C" "removing configured image packages and files" "info"
-	run_host_command_logged bash "${SRC}/tools/clean-napi-image.sh" \
+	run_host_command_logged env NAPI_PACKAGES_INSTALLED=yes bash "${SRC}/tools/clean-napi-image.sh" \
 		"${SDCARD}" "${SRC}/config/cleanup/napi-c.conf" --apply
 }
 

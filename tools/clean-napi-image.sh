@@ -28,7 +28,7 @@ KEEP_FIRMWARE=()
 # shellcheck source=/dev/null
 source "$2"
 
-if ((${#INSTALL_PACKAGES[@]})); then
+if [[ ${NAPI_PACKAGES_INSTALLED:-} != yes ]] && ((${#INSTALL_PACKAGES[@]})); then
  for package in "${INSTALL_PACKAGES[@]}"; do
   [[ $package =~ ^[a-z0-9][a-z0-9+.-]*$ ]] || exit 1
  done
