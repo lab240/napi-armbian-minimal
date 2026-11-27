@@ -1,19 +1,28 @@
 # NAPI-C minimal Armbian
 
-Профиль уменьшает образ Armbian для NAPI-C с RK3308.
-Форк Armbian должен уже содержать поддержку NAPI-C.
+Профиль уменьшает образ Armbian для NAPI-C с RK3308 (платы `napi-c` и `napi-c-sdnand`).
+Каталог сборки Armbian должен уже содержать поддержку NAPI-C.
 Для скриптов нужны Bash и Python 3.9 или новее.
 
 ## Сборка
 
-Запусти скрипт из этого репозитория:
+Запусти скрипт из этого репозитория, указав каталог сборки Armbian
+(ветка `napi-boards` из `github.com/napilab/build` или тег релиза):
 
 ```bash
-./build.sh /home/dmn/qwa-armbian-build
+./build.sh /path/to/armbian
 ```
 
-Скрипт устанавливает профиль и запускает сборку Ubuntu Noble.
-Образ появляется в `output/images` форка Armbian.
+Скрипт устанавливает профиль и запускает сборку Ubuntu Noble для NAPI-C с eMMC.
+Версия образа берётся из файла `VERSION` каталога сборки; переменная `REVISION` её заменяет.
+Параметры после каталога заменяют значения профиля:
+
+```bash
+./build.sh /path/to/armbian RELEASE=trixie
+./build.sh /path/to/armbian BOARD=napi-c-sdnand
+```
+
+Образ появляется в `output/images` каталога сборки.
 
 Для отдельной установки запусти:
 
