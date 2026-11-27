@@ -54,10 +54,14 @@ cd /path/to/armbian
 - `KEEP_FIRMWARE`: сохраняемые прошивки.
 - `KERNEL_DISABLE`: отключаемые параметры ядра.
 - `KERNEL_ENABLE`: явно включаемые параметры ядра.
+- `KERNEL_MODULES`: параметры ядра, собираемые модулями.
 
 Не отключай `SHMEM`, `TMPFS` и `TMPFS_POSIX_ACL`: эти параметры нужны системным монтированиям.
 
-Профиль отключает звук, Wi-Fi, Bluetooth, видео, PCIe, SATA, NVMe, UFS и USB 3.
+Профиль отключает звук, Bluetooth, видео, PCIe, SATA, NVMe, UFS и USB 3.
+Из Wi-Fi оставлены только USB-адаптеры Realtek на драйвере `rtl8xxxu` (например RTL8188FTV):
+в образе есть `wpasupplicant`, `iw`, `wireless-regdb` и прошивка RTL8188FU.
+Остальные драйверы Wi-Fi и встроенные модули Wi-Fi отключены.
 Профиль сохраняет драйверы Ethernet, SD/eMMC, USB 2, USB-накопителей, USB-модемов, UART, I²C, SPI, CAN и GPIO.
 Профиль сохраняет `nano` и дополнительные пакеты NAPI-C.
 Профиль заменяет `vim` на `vim-tiny`.
