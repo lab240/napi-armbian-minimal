@@ -24,7 +24,7 @@ class BundleTests(unittest.TestCase):
         compile_script = self.root / 'compile.sh'
         compile_script.write_text(
             '#!/bin/bash\nset -eu\n'
-            'source userpatches/config-napi-minimal.conf\n'
+            'source userpatches/config-napi-compact.conf\n'
             'printf "%s\\n" "$*" "$BOARD $RELEASE $BUILD_MINIMAL $INSTALL_HEADERS $ENABLE_EXTENSIONS"\n'
         )
         compile_script.chmod(0o755)
@@ -75,8 +75,8 @@ class BundleTests(unittest.TestCase):
             env=dict(os.environ, REVISION='26.02.0-test'), capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('build napi-minimal REVISION=26.02.0-test', result.stdout)
-        self.assertIn('napi-c noble yes no napi-minimal', result.stdout)
+        self.assertIn('build napi-compact REVISION=26.02.0-test', result.stdout)
+        self.assertIn('napi-c noble yes no napi-compact', result.stdout)
 
     def test_firmware_pruning_preserves_symlink_target(self):
         image = Path(self.temp.name) / 'image'

@@ -13,4 +13,4 @@ shift
 # Extra KEY=VALUE arguments override the profile, e.g. RELEASE=trixie BOARD=napi-c-sdnand.
 args=("$@")
 [[ -z ${REVISION:-} ]] || args=("REVISION=${REVISION}" "${args[@]}")
-exec ./compile.sh build napi-minimal "${args[@]}"
+exec ./compile.sh build napi-compact "${args[@]}"

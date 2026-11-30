@@ -1,8 +1,13 @@
-# NAPI-C minimal Armbian
+# NAPI-C compact Armbian
 
 Профиль уменьшает образ Armbian для NAPI-C с RK3308 (платы `napi-c` и `napi-c-sdnand`).
 Каталог сборки Armbian должен уже содержать поддержку NAPI-C.
 Для скриптов нужны Bash и Python 3.9 или новее.
+
+Раньше профиль назывался `napi-minimal`. Название сменено, потому что `minimal` в Armbian —
+это штатный флаг `BUILD_MINIMAL`, а профиль работает поверх него и ещё уменьшает образ.
+Старые файлы в каталоге сборки (`extensions/napi-minimal.sh`, `userpatches/config-napi-minimal.conf`,
+`packages/napi-minimal`) больше не используются; установщик их называет, удалить можно вручную.
 
 ## Сборка
 
@@ -29,7 +34,7 @@
 ```bash
 ./install.sh /path/to/armbian
 cd /path/to/armbian
-./compile.sh build napi-minimal
+./compile.sh build napi-compact
 ```
 
 Установщик сохраняет файл платы.

@@ -69,8 +69,8 @@ if [[ $REMOVE_MAN_PAGES == yes ]]; then
 	if [[ $mode == --apply ]]; then
 		[[ ! -L $root/usr && ! -L $root/usr/share && ! -L $root/usr/share/man && ! -L $root/etc && ! -L $root/etc/dpkg && ! -L $root/etc/dpkg/dpkg.cfg.d ]] || exit 1
 		mkdir -p "$root/etc/dpkg/dpkg.cfg.d"
-		[[ ! -L $root/etc/dpkg/dpkg.cfg.d/99-napi-minimal ]] || exit 1
-		printf 'path-exclude=/usr/share/man/*\n' > "$root/etc/dpkg/dpkg.cfg.d/99-napi-minimal"
+		[[ ! -L $root/etc/dpkg/dpkg.cfg.d/99-napi-compact ]] || exit 1
+		printf 'path-exclude=/usr/share/man/*\n' > "$root/etc/dpkg/dpkg.cfg.d/99-napi-compact"
 		if [[ -d $root/usr/share/man ]]; then
 			find "$root/usr/share/man" -mindepth 1 -delete
 		fi

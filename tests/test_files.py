@@ -50,14 +50,14 @@ class FileTests(unittest.TestCase):
             lists = root / 'var/lib/apt/lists'
             lists.mkdir(parents=True)
             (lists / 'restored-index').write_text('index')
-            script = 'source "$SRC/extensions/napi-minimal.sh"; run_host_command_logged() { "$@"; }; post_post_debootstrap_tweaks__990_napi_minimal_apt_lists'
+            script = 'source "$SRC/extensions/napi-compact.sh"; run_host_command_logged() { "$@"; }; post_post_debootstrap_tweaks__990_napi_compact_apt_lists'
             result = subprocess.run(['bash', '-eu', '-c', script], env=dict(os.environ, SRC=str(bundle), SDCARD=str(root), BOARD='napi-c'), capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertFalse((lists / 'restored-index').exists())
 
     def test_kernel_hook_enables_system_tmpfs(self):
         bundle = Path(__file__).resolve().parents[1]
-        script = 'source "$SRC/extensions/napi-minimal.sh"; opts_n=(); opts_y=(); custom_kernel_config__napi_minimal; printf "%s\\n" "${opts_y[@]}"'
+        script = 'source "$SRC/extensions/napi-compact.sh"; opts_n=(); opts_y=(); custom_kernel_config__napi_compact; printf "%s\\n" "${opts_y[@]}"'
         result = subprocess.run(['bash', '-eu', '-c', script], env=dict(os.environ, SRC=str(bundle), BOARD='napi-c'), capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         flags = result.stdout.splitlines()

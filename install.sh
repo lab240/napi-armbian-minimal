@@ -16,28 +16,28 @@ target=$(cd -- "$1" && pwd -P)
 	echo "NAPI-C board configuration is missing." >&2
 	exit 1
 }
-[[ ! -e $target/userpatches/config-napi-minimal.conf.sh ]] || {
-	echo "Conflicting profile: userpatches/config-napi-minimal.conf.sh" >&2
+[[ ! -e $target/userpatches/config-napi-compact.conf.sh ]] || {
+	echo "Conflicting profile: userpatches/config-napi-compact.conf.sh" >&2
 	exit 1
 }
 
 sources=(
 	config/cleanup/napi-c.conf
-	extensions/napi-minimal.sh
+	extensions/napi-compact.sh
 	tools/clean-napi-image.sh
 	tools/clean-napi-firmware.py
 	tools/clean-napi-files.py
-	profiles/napi-minimal.conf
+	profiles/napi-compact.conf
 	firmware/rtlwifi/rtl8188fufw.bin
 )
 destinations=(
 	config/cleanup/napi-c.conf
-	extensions/napi-minimal.sh
+	extensions/napi-compact.sh
 	tools/clean-napi-image.sh
 	tools/clean-napi-firmware.py
 	tools/clean-napi-files.py
-	userpatches/config-napi-minimal.conf
-	packages/napi-minimal/firmware/rtlwifi/rtl8188fufw.bin
+	userpatches/config-napi-compact.conf
+	packages/napi-compact/firmware/rtlwifi/rtl8188fufw.bin
 )
 modes=(644 644 755 755 755 644 644)
 
@@ -73,4 +73,8 @@ for index in "${!sources[@]}"; do
 	fi
 	install -m "${modes[$index]}" -- "$bundle/${sources[$index]}" "$destination"
 done
-echo "Installed NAPI-C minimal profile in $target"
+echo "Installed NAPI-C compact profile in $target"
+# The profile was called napi-minimal before; its old files are not used any more.
+for old in extensions/napi-minimal.sh userpatches/config-napi-minimal.conf packages/napi-minimal; do
+	[[ ! -e $target/$old ]] || echo "Old napi-minimal file, not used now, may be removed: $target/$old"
+done
