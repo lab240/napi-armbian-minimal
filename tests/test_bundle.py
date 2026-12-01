@@ -95,6 +95,13 @@ class BundleTests(unittest.TestCase):
         self.assertFalse(unwanted.exists())
         self.assertEqual((fw / 'rtl_nic/usb.fw').read_bytes(), b'keep')
         firmware.clean(image, True, ['rtl_nic/*'])
+        # Debian trixie: firmware -> /etc/alternatives -> firmware, absolute inside the image.
+        (image / 'etc/alternatives').mkdir()
+        (fw / 'regulatory.db-debian').write_bytes(b'db')
+        (image / 'etc/alternatives/regulatory.db').symlink_to('/usr/lib/firmware/regulatory.db-debian')
+        (fw / 'regulatory.db').symlink_to('/etc/alternatives/regulatory.db')
+        firmware.clean(image, True, ['rtl_nic/*', 'regulatory.db'])
+        self.assertEqual((fw / 'regulatory.db-debian').read_bytes(), b'db')
         (fw / 'rtl_nic/escape.fw').symlink_to('/etc/passwd')
         with self.assertRaises(ValueError):
             firmware.clean(image, True, ['rtl_nic/*'])

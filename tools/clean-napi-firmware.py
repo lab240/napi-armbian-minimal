@@ -7,6 +7,34 @@ from pathlib import Path
 import sys
 
 
+def resolve_in(root, path):
+    """Resolve path as if root were /: absolute symlinks point into the image, not the host.
+    Debian trixie links regulatory.db through /etc/alternatives."""
+    parts = list(path.relative_to(root).parts)
+    current = []
+    hops = 0
+    while parts:
+        part = parts.pop(0)
+        if part in ('', '.'):
+            continue
+        if part == '..':
+            if current:
+                current.pop()
+            continue
+        candidate = root.joinpath(*current, part)
+        if candidate.is_symlink():
+            hops += 1
+            if hops > 40:
+                raise ValueError(f'Too many symlinks: {path}')
+            link = os.readlink(candidate)
+            if link.startswith('/'):
+                current = []
+            parts = list(Path(link).parts[1:] if link.startswith('/') else Path(link).parts) + parts
+            continue
+        current.append(part)
+    return root.joinpath(*current)
+
+
 def clean(root, apply, patterns):
     root = root.resolve(strict=True)
     if root == Path('/') or not (root / 'etc/armbian-release').is_file():
@@ -47,7 +75,7 @@ def clean(root, apply, patterns):
         path = files[pending.pop()]
         if not path.is_symlink():
             continue
-        target = path.resolve()
+        target = resolve_in(root, path)
         if not target.is_relative_to(firmware):
             raise ValueError(f'Firmware symlink escapes its directory: {path}')
         name = target.relative_to(firmware).as_posix()
